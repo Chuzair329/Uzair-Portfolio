@@ -10,6 +10,16 @@ html {
   font-family: Georgia, "Times New Roman", serif;
 }
 
+.portfolio-card {
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.portfolio-card:hover {
+  transform: translateY(-4px);
+  border-color: #047857;
+}
+
 @keyframes marquee {
   0% {
     transform: translateX(0%);
@@ -27,4 +37,14 @@ html {
 
 .animate-marquee:hover {
   animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-card {
+    transition: none;
+    transform: none;
+  }
+  .animate-marquee {
+    animation: none;
+  }
 }
