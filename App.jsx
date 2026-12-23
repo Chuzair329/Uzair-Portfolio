@@ -220,7 +220,7 @@ const contactCards = [
     icon: Globe,
     label: "Globe",
     value: "7K followers · 500+ connections",
-    href: "https://Globe.com",
+    href: "www.linkedin.com/in/chaudhary-muhammad-uzair-a918a9280",
     external: true,
   },
     {
