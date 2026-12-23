@@ -387,8 +387,8 @@ export default function App() {
         e(
           motion.div,
           {
-            animate: { y: [0, -8, 0] },
-            transition: { duration: 5, repeat: Infinity, ease: "easeInOut" },
+            animate: { y: [0, -12, 0] },
+            transition: { duration: 2.6, repeat: Infinity, ease: "easeInOut" },
             className:
               "mx-auto w-64 overflow-hidden rounded-3xl border border-stone-200 bg-white p-2 shadow-lg sm:w-72",
           },
