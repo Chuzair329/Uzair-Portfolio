@@ -1,3 +1,4 @@
+import React, { useState, useEffect } from "react";
 import profilePic from "./profile.jpg.jpeg";
 import React, { useState } from "react";
 import { motion } from "framer-motion";
