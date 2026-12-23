@@ -240,13 +240,13 @@ export default function App() {
     "div",
     {
       className:
-        "min-h-screen bg-slate-950 text-slate-100 selection:bg-emerald-400 selection:text-slate-950",
+        "min-h-screen bg-stone-50 text-stone-900 selection:bg-emerald-400 selection:text-slate-950",
     },
     e(
       "header",
       {
         className:
-          "sticky top-0 z-40 border-b border-slate-800/80 bg-slate-950/85 backdrop-blur",
+          "sticky top-0 z-40 border-b border-stone-200 bg-stone-50/90 backdrop-blur",
       },
       e(
         "div",
@@ -256,13 +256,13 @@ export default function App() {
         },
         e(
           "a",
-          { href: "#", className: "font-semibold tracking-tight text-white" },
+          { href: "#", className: "font-semibold tracking-tight text-stone-900" },
           "Uzair",
           e("span", { className: "text-emerald-400" }, ".")
         ),
         e(
           "nav",
-          { className: "hidden gap-6 text-sm text-slate-300 md:flex" },
+          { className: "hidden gap-6 text-sm text-stone-600 md:flex" },
           navItems.map((item) =>
             e(
               "a",
@@ -284,7 +284,7 @@ export default function App() {
               type: "button",
               onClick: () => window.print(),
               className:
-                "inline-flex items-center gap-1.5 rounded-full border border-slate-700 px-3.5 py-1.5 text-xs font-medium text-slate-200 transition hover:border-emerald-400",
+                "inline-flex items-center gap-1.5 rounded-full border border-stone-300 px-3.5 py-1.5 text-xs font-medium text-stone-800 transition hover:border-emerald-400",
             },
             e(Printer, { className: "h-3.5 w-3.5" }),
             " Resume"
@@ -294,7 +294,7 @@ export default function App() {
             {
               href: "#contact",
               className:
-                "rounded-full bg-emerald-400 px-4 py-1.5 text-xs font-semibold text-slate-950 transition hover:bg-emerald-300",
+                "rounded-full bg-emerald-400 px-4 py-1.5 text-xs font-semibold text-slate-950 transition hover:bg-emerald-800",
             },
             "Work with me"
           )
@@ -327,7 +327,7 @@ export default function App() {
             "h1",
             {
               className:
-                "text-4xl font-bold tracking-tight text-white sm:text-6xl",
+                "text-4xl font-bold tracking-tight text-stone-900 sm:text-6xl",
             },
             "Chaudhary Muhammad ",
             e("span", { className: "text-emerald-400" }, "Uzair")
@@ -336,7 +336,7 @@ export default function App() {
             "p",
             {
               className:
-                "max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg",
+                "max-w-2xl text-base leading-relaxed text-stone-600 sm:text-lg",
             },
             "Data Center Infrastructure Engineer at Huawei and Telecommunication Engineering graduate (UET Taxila). I design and commission resilient SAN/NAS, 3DC disaster recovery, and enterprise backup platforms without disrupting live production."
           ),
@@ -348,7 +348,7 @@ export default function App() {
               {
                 href: "#projects",
                 className:
-                  "inline-flex items-center gap-2 rounded-full bg-emerald-400 px-5 py-2.5 text-sm font-semibold text-slate-950 transition hover:-translate-y-0.5 hover:bg-emerald-300",
+                  "inline-flex items-center gap-2 rounded-full bg-emerald-400 px-5 py-2.5 text-sm font-semibold text-slate-950 transition hover:-translate-y-0.5 hover:bg-emerald-800",
               },
               "View work ",
               e(ArrowUpRight, { className: "h-4 w-4" })
@@ -359,14 +359,14 @@ export default function App() {
                 type: "button",
                 onClick: () => window.print(),
                 className:
-                  "rounded-full border border-slate-700 px-5 py-2.5 text-sm font-medium text-slate-200 transition hover:-translate-y-0.5 hover:border-emerald-400",
+                  "rounded-full border border-stone-300 px-5 py-2.5 text-sm font-medium text-stone-800 transition hover:-translate-y-0.5 hover:border-emerald-400",
               },
               "Print / Save CV"
             )
           ),
           e(
             "div",
-            { className: "flex flex-wrap gap-2 pt-2 text-xs text-slate-300" },
+            { className: "flex flex-wrap gap-2 pt-2 text-xs text-stone-600" },
             [
               "7K LinkedIn Followers",
               "Zero-Downtime Upgrades",
@@ -377,7 +377,7 @@ export default function App() {
                 {
                   key: badge,
                   className:
-                    "rounded-full border border-slate-800 bg-slate-900 px-3 py-1",
+                    "rounded-full border border-stone-200 bg-white px-3 py-1",
                 },
                 badge
               )
@@ -390,7 +390,7 @@ export default function App() {
             animate: { y: [0, -8, 0] },
             transition: { duration: 5, repeat: Infinity, ease: "easeInOut" },
             className:
-              "mx-auto w-64 overflow-hidden rounded-3xl border border-slate-800 bg-slate-900 p-2 shadow-lg sm:w-72",
+              "mx-auto w-64 overflow-hidden rounded-3xl border border-stone-200 bg-white p-2 shadow-lg sm:w-72",
           },
           e("img", {
             src: profilePic,
@@ -404,32 +404,32 @@ e(
 "div",
 {
 id: "about",
-className: "scroll-mt-24 space-y-8 border-t border-slate-800 pt-16",
+className: "scroll-mt-24 space-y-8 border-t border-stone-200 pt-16",
 },
 e(
 "div",
 { className: "flex flex-wrap items-end justify-between gap-4" },
 e(
 "h2",
-{ className: "text-3xl font-bold text-white" },
+{ className: "text-3xl font-bold text-stone-900" },
 "Architect it. Ship it."
 ),
 e(
 "p",
-{ className: "text-sm text-slate-400" },
+{ className: "text-sm text-stone-500" },
 "Rawalpindi / Islamabad · Urdu, Punjabi & English"
 )
 ),
 e(
 "ul",
-{ className: "grid gap-3 text-sm text-slate-300 sm:grid-cols-2" },
+{ className: "grid gap-3 text-sm text-stone-600 sm:grid-cols-2" },
 aboutPoints.map((point) =>
 e(
 "li",
 {
 key: point,
 className:
-"flex items-start gap-2.5 rounded-xl border border-slate-800 bg-slate-900/60 p-4",
+"flex items-start gap-2.5 rounded-xl border border-stone-200 bg-white p-4",
 },
 e(CheckCircle2, {
 className: "mt-0.5 h-4 w-4 shrink-0 text-emerald-400",
@@ -447,14 +447,14 @@ e(
 {
 key: stat.label,
 className:
-"rounded-xl border border-slate-800 bg-slate-900 p-4 text-center",
+"rounded-xl border border-stone-200 bg-white p-4 text-center",
 },
 e(
 "p",
 { className: "text-2xl font-bold text-emerald-400" },
 stat.value
 ),
-e("p", { className: "text-xs text-slate-400" }, stat.label)
+e("p", { className: "text-xs text-stone-500" }, stat.label)
 )
 )
 )
@@ -463,9 +463,9 @@ e(
 "div",
 {
 id: "skills",
-className: "scroll-mt-24 space-y-8 border-t border-slate-800 pt-16",
+className: "scroll-mt-24 space-y-8 border-t border-stone-200 pt-16",
 },
-e("h2", { className: "text-3xl font-bold text-white" }, "The Stack"),
+e("h2", { className: "text-3xl font-bold text-stone-900" }, "The Stack"),
 e(
 "div",
 { className: "grid gap-5 md:grid-cols-2 lg:grid-cols-3" },
@@ -475,7 +475,7 @@ e(
 {
 key: group.category,
 className:
-"space-y-4 rounded-2xl border border-slate-800 bg-slate-900/70 p-5",
+"space-y-4 rounded-2xl border border-stone-200 bg-white shadow-xs p-5",
 },
 e(
 "h3",
@@ -488,7 +488,7 @@ e(
 { key: skill.name, className: "space-y-1" },
 e(
 "div",
-{ className: "flex justify-between text-xs text-slate-300" },
+{ className: "flex justify-between text-xs text-stone-600" },
 e("span", null, skill.name),
 e("span", null, skill.level + "%")
 ),
@@ -496,7 +496,7 @@ e(
 "div",
 {
 className:
-"h-1.5 overflow-hidden rounded-full bg-slate-800",
+"h-1.5 overflow-hidden rounded-full bg-stone-100",
 },
 e(motion.div, {
 initial: { width: 0 },
@@ -513,12 +513,12 @@ className: "h-full rounded-full bg-emerald-400",
 ),
 e(
 "div",
-{ className: "overflow-hidden border-y border-slate-800 py-3" },
+{ className: "overflow-hidden border-y border-stone-200 py-3" },
 e(
 "div",
 {
 className:
-"animate-marquee gap-8 text-sm font-medium text-slate-400",
+"animate-marquee gap-8 text-sm font-medium text-stone-500",
 },
 marqueeTools.concat(marqueeTools).map((tool, i) =>
 e(
@@ -535,14 +535,14 @@ e(
 "div",
 {
 id: "projects",
-className: "scroll-mt-24 space-y-8 border-t border-slate-800 pt-16",
+className: "scroll-mt-24 space-y-8 border-t border-stone-200 pt-16",
 },
 e(
 "div",
 { className: "flex flex-wrap items-center justify-between gap-4" },
 e(
 "h2",
-{ className: "text-3xl font-bold text-white" },
+{ className: "text-3xl font-bold text-stone-900" },
 "Deployments & Builds"
 ),
 e(
@@ -567,7 +567,7 @@ e(
 {
 key: project.title,
 className:
-"flex flex-col justify-between rounded-2xl border border-slate-800 bg-slate-900/70 p-6",
+"flex flex-col justify-between rounded-2xl border border-stone-200 bg-white shadow-xs p-6",
 },
 e(
 "div",
@@ -579,20 +579,20 @@ e(
 "span",
 {
 className:
-"rounded-full bg-emerald-400/15 px-2.5 py-0.5 font-medium text-emerald-300",
+"rounded-full bg-emerald-400/15 px-2.5 py-0.5 font-medium text-emerald-800",
 },
 "Featured"
 ),
-e("span", { className: "text-slate-400" }, project.date)
+e("span", { className: "text-stone-500" }, project.date)
 ),
 e(
 "h3",
-{ className: "text-lg font-semibold text-white" },
+{ className: "text-lg font-semibold text-stone-900" },
 project.title
 ),
 e(
 "p",
-{ className: "text-sm leading-relaxed text-slate-300" },
+{ className: "text-sm leading-relaxed text-stone-600" },
 project.summary
 )
 ),
@@ -608,7 +608,7 @@ e(
 {
 key: tag,
 className:
-"rounded-md bg-slate-800 px-2 py-0.5 text-xs text-slate-300",
+"rounded-md bg-stone-100 px-2 py-0.5 text-xs text-stone-600",
 },
 tag
 )
@@ -640,16 +640,16 @@ e(
 {
 key: item.title,
 className:
-"rounded-xl border border-slate-800/80 bg-slate-900/40 p-4",
+"rounded-xl border border-stone-200 bg-white/70 p-4",
 },
 e(
 "p",
-{ className: "text-sm font-medium text-white" },
+{ className: "text-sm font-medium text-stone-900" },
 item.title
 ),
 e(
 "p",
-{ className: "mt-2 text-xs text-slate-400" },
+{ className: "mt-2 text-xs text-stone-500" },
 item.stack.join(" · ")
 )
 )
@@ -661,11 +661,11 @@ e(
 "div",
 {
 id: "experience",
-className: "scroll-mt-24 space-y-8 border-t border-slate-800 pt-16",
+className: "scroll-mt-24 space-y-8 border-t border-stone-200 pt-16",
 },
 e(
 "h2",
-{ className: "text-3xl font-bold text-white" },
+{ className: "text-3xl font-bold text-stone-900" },
 "Where I've Been"
 ),
 e(
@@ -677,7 +677,7 @@ e(
 {
 key: entry.title,
 className:
-"rounded-2xl border border-slate-800 bg-slate-900/60 p-5",
+"rounded-2xl border border-stone-200 bg-white p-5",
 },
 e(
 "p",
@@ -686,12 +686,12 @@ entry.period
 ),
 e(
 "h3",
-{ className: "mt-1 text-lg font-semibold text-white" },
+{ className: "mt-1 text-lg font-semibold text-stone-900" },
 entry.title
 ),
 e(
 "p",
-{ className: "mt-2 text-sm text-slate-300" },
+{ className: "mt-2 text-sm text-stone-600" },
 entry.detail
 ),
 e(
@@ -703,7 +703,7 @@ e(
 {
 key: tag,
 className:
-"rounded-full border border-slate-700 px-2.5 py-0.5 text-xs text-slate-300",
+"rounded-full border border-stone-300 px-2.5 py-0.5 text-xs text-stone-600",
 },
 tag
 )
@@ -717,11 +717,11 @@ e(
 "div",
 {
 id: "community",
-className: "scroll-mt-24 space-y-6 border-t border-slate-800 pt-16",
+className: "scroll-mt-24 space-y-6 border-t border-stone-200 pt-16",
 },
 e(
 "h2",
-{ className: "text-3xl font-bold text-white" },
+{ className: "text-3xl font-bold text-stone-900" },
 "Beyond the Rack"
 ),
 e(
@@ -731,7 +731,7 @@ e(
 "div",
 {
 className:
-"rounded-2xl border border-slate-800 bg-slate-900/70 p-6 md:col-span-2",
+"rounded-2xl border border-stone-200 bg-white shadow-xs p-6 md:col-span-2",
 },
 e(
 "div",
@@ -747,12 +747,12 @@ className: "text-xs font-semibold uppercase tracking-wider",
 ),
 e(
 "h3",
-{ className: "mt-2 text-xl font-semibold text-white" },
+{ className: "mt-2 text-xl font-semibold text-stone-900" },
 "Blood Donation & Collection Coordinator"
 ),
 e(
 "p",
-{ className: "mt-2 text-sm leading-relaxed text-slate-300" },
+{ className: "mt-2 text-sm leading-relaxed text-stone-600" },
 "Coordinated donor drives, managed blood collection, and helped deliver units on time to underprivileged patients unable to access blood through standard hospital channels. Outside work: cycling, reading magazines, and gym training."
 )
 ),
@@ -763,7 +763,7 @@ e(
 "div",
 {
 className:
-"rounded-xl border border-slate-800 bg-slate-900 p-4",
+"rounded-xl border border-stone-200 bg-white p-4",
 },
 e(
 "p",
@@ -772,7 +772,7 @@ e(
 ),
 e(
 "p",
-{ className: "text-xs text-slate-400" },
+{ className: "text-xs text-stone-500" },
 "Blood drive coordination"
 )
 ),
@@ -780,12 +780,12 @@ e(
 "div",
 {
 className:
-"rounded-xl border border-slate-800 bg-slate-900 p-4",
+"rounded-xl border border-stone-200 bg-white p-4",
 },
 e("p", { className: "text-xl font-bold text-emerald-400" }, "2"),
 e(
 "p",
-{ className: "text-xs text-slate-400" },
+{ className: "text-xs text-stone-500" },
 "Globe recommendations"
 )
 )
@@ -796,11 +796,11 @@ e(
 "div",
 {
 id: "story",
-className: "scroll-mt-24 space-y-6 border-t border-slate-800 pt-16",
+className: "scroll-mt-24 space-y-6 border-t border-stone-200 pt-16",
 },
 e(
 "h2",
-{ className: "text-3xl font-bold text-white" },
+{ className: "text-3xl font-bold text-stone-900" },
 "The Full Picture"
 ),
 e(
@@ -815,17 +815,17 @@ key: ch.year,
 type: "button",
 onClick: () => setOpenChapter(isOpen ? null : ch.year),
 className:
-"rounded-2xl border border-slate-800 bg-slate-900/70 p-5 text-left transition hover:border-emerald-400",
+"rounded-2xl border border-stone-200 bg-white shadow-xs p-5 text-left transition hover:border-emerald-400",
 },
 e(
 "p",
 { className: "text-xs font-semibold text-emerald-400" },
 ch.year
 ),
-e("h3", { className: "mt-1 font-semibold text-white" }, ch.title),
+e("h3", { className: "mt-1 font-semibold text-stone-900" }, ch.title),
 e(
 "p",
-{ className: "mt-2 text-xs leading-relaxed text-slate-300" },
+{ className: "mt-2 text-xs leading-relaxed text-stone-600" },
 isOpen ? ch.text : "Tap to reveal milestone"
 )
 );
@@ -834,7 +834,7 @@ e(
 "div",
 {
 className:
-"flex flex-col justify-between rounded-2xl border border-dashed border-slate-700 bg-slate-900/30 p-5 text-slate-400",
+"flex flex-col justify-between rounded-2xl border border-dashed border-stone-300 bg-white/50 p-5 text-stone-500",
 },
 e(Lock, { className: "h-4 w-4 text-emerald-400" }),
 e(
@@ -842,7 +842,7 @@ e(
 null,
 e(
 "p",
-{ className: "mt-4 text-sm font-semibold text-slate-200" },
+{ className: "mt-4 text-sm font-semibold text-stone-800" },
 "Chapter Loading..."
 ),
 e(
@@ -858,15 +858,15 @@ e(
 "div",
 {
 id: "contact",
-className: "scroll-mt-24 space-y-6 border-t border-slate-800 pt-16",
+className: "scroll-mt-24 space-y-6 border-t border-stone-200 pt-16",
 },
 e(
 "div",
 { className: "space-y-2" },
-e("h2", { className: "text-3xl font-bold text-white" }, "Say Hello"),
+e("h2", { className: "text-3xl font-bold text-stone-900" }, "Say Hello"),
 e(
 "p",
-{ className: "text-sm text-slate-400" },
+{ className: "text-sm text-stone-500" },
 "Open to data center infrastructure, enterprise storage, and research collaborations."
 )
 ),
@@ -882,17 +882,17 @@ href: card.href,
 target: card.external ? "_blank" : undefined,
 rel: card.external ? "noreferrer" : undefined,
 className:
-"rounded-2xl border border-slate-800 bg-slate-900/70 p-5 hover:border-emerald-400",
+"rounded-2xl border border-stone-200 bg-white shadow-xs p-5 hover:border-emerald-400",
 },
 e(card.icon, { className: "h-5 w-5 text-emerald-400" }),
 e(
 "p",
-{ className: "mt-3 text-sm font-semibold text-white" },
+{ className: "mt-3 text-sm font-semibold text-stone-900" },
 card.label
 ),
 e(
 "p",
-{ className: "mt-1 truncate text-xs text-slate-400" },
+{ className: "mt-1 truncate text-xs text-stone-500" },
 card.value
 )
 )
@@ -902,7 +902,7 @@ e(
 "footer",
 {
 className:
-"flex flex-wrap items-center justify-between gap-3 border-t border-slate-800 pt-8 text-xs text-slate-500",
+"flex flex-wrap items-center justify-between gap-3 border-t border-stone-200 pt-8 text-xs text-slate-500",
 },
 e("p", null, "© 2026 Chaudhary Muhammad Uzair"),
 e(
@@ -910,12 +910,12 @@ e(
 { className: "flex gap-4" },
 e(
 "a",
-{ href: "#contact", className: "hover:text-slate-300" },
+{ href: "#contact", className: "hover:text-stone-600" },
 "Impressum"
 ),
 e(
 "a",
-{ href: "#contact", className: "hover:text-slate-300" },
+{ href: "#contact", className: "hover:text-stone-600" },
 "Datenschutzerklärung"
 )
 )
