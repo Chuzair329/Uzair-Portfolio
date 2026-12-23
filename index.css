@@ -2,6 +2,12 @@
 
 html {
   scroll-behavior: smooth;
+  background-color: #faf8f5;
+  color: #141413;
+}
+
+.font-serif-display {
+  font-family: Georgia, "Times New Roman", serif;
 }
 
 @keyframes marquee {
