@@ -232,18 +232,62 @@ const contactCards = [
     external: true,
   },
 ];
-
+const typedPhrases = [
+  "3DC SAN/NAS & Disaster Recovery architectures",
+  "Zero-downtime enterprise storage & cloud upgrades",
+  "OceanStor Dorado, Pacific & OceanProtect systems",
+  "Telecommunication networks & data science research",
+];
 export default function App() {
   const [openChapter, setOpenChapter] = useState("2019");
   const [showArchive, setShowArchive] = useState(false);
-
-  return e(
+  const [phraseIdx, setPhraseIdx] = useState(0);
+  const [charIdx, setCharIdx] = useState(0);
+  const [isDeleting, setIsDeleting] = useState(false);
+  const [cursor, setCursor] = useState({ x: -100, y: -100 });
+  useEffect(() => {
+    const onMove = (ev) => setCursor({ x: ev.clientX, y: ev.clientY });
+    window.addEventListener("mousemove", onMove);
+    return () => window.removeEventListener("mousemove", onMove);
+  }, []);
+  useEffect(() => {
+    const current = typedPhrases[phraseIdx];
+    const speed = isDeleting ? 32 : 62;
+    const timer = setTimeout(() => {
+      if (!isDeleting && charIdx < current.length) {
+        setCharIdx(charIdx + 1);
+      } else if (!isDeleting && charIdx === current.length) {
+        setTimeout(() => setIsDeleting(true), 1400);
+      } else if (isDeleting && charIdx > 0) {
+        setCharIdx(charIdx - 1);
+      } else {
+        setIsDeleting(false);
+        setPhraseIdx((phraseIdx + 1) % typedPhrases.length);
+      }
+    }, speed);
+    return () => clearTimeout(timer);
+  }, [charIdx, isDeleting, phraseIdx]);
+    return e(
     "div",
     {
       className:
-        "min-h-screen bg-stone-50 text-stone-900 selection:bg-emerald-400 selection:text-slate-950",
+        "relative min-h-screen overflow-x-hidden bg-[#05080A] text-slate-100 selection:bg-cyan-400 selection:text-slate-950",
     },
-    e(
+    e("div", {
+      style: {
+        transform: `translate3d(${cursor.x - 10}px, ${cursor.y - 10}px, 0)`,
+      },
+      className:
+        "pointer-events-none fixed top-0 left-0 z-50 hidden h-5 w-5 rounded-full border border-cyan-400 bg-cyan-400/20 shadow-[0_0_16px_rgba(34,211,238,0.8)] transition-transform duration-75 ease-out md:block",
+    }),
+    e("div", {
+      className:
+        "aurora-blob pointer-events-none fixed -top-32 -left-32 h-[520px] w-[520px] rounded-full bg-cyan-500/20 blur-[130px]",
+    }),
+    e("div", {
+      className:
+        "aurora-blob-delayed pointer-events-none fixed top-1/3 -right-32 h-[480px] w-[480px] rounded-full bg-emerald-500/15 blur-[140px]",
+    }),
       "header",
       {
         className:
@@ -310,46 +354,56 @@ export default function App() {
         {
           initial: { opacity: 0, y: 20 },
           animate: { opacity: 1, y: 0 },
-          transition: { duration: 0.6 },
-          className: "grid items-center gap-10 pt-4 md:grid-cols-[1.35fr_0.65fr]",
+          transition: { duration: 0.65 },
+          className:
+            "relative z-10 grid items-center gap-12 pt-6 md:grid-cols-[1.25fr_0.75fr]",
         },
         e(
           "div",
           { className: "space-y-6" },
           e(
-            "p",
+            "div",
             {
               className:
-                "text-sm font-medium uppercase tracking-widest text-emerald-400",
+                "inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-950/30 px-3.5 py-1 text-xs font-medium text-cyan-300",
             },
-            "Design it. Deploy it. Keep it live."
+            e("span", { className: "h-2 w-2 rounded-full bg-cyan-400" }),
+            "Design it, Deploy it!"
           ),
           e(
             "h1",
             {
               className:
-                "text-4xl font-bold tracking-tight text-stone-900 sm:text-6xl",
+                "text-5xl font-bold leading-[1.05] tracking-tight text-white sm:text-7xl",
             },
-            "Chaudhary Muhammad ",
-            e("span", { className: "text-emerald-400" }, "Uzair")
+            "Chaudhary",
+            e("br"),
+            e("span", { className: "text-cyan-400" }, "Uzair")
+          ),
+          e(
+            "p",
+            { className: "font-mono text-sm text-cyan-400 sm:text-base" },
+            "> ",
+            typedPhrases[phraseIdx].slice(0, charIdx),
+            e("span", { className: "typing-caret" })
           ),
           e(
             "p",
             {
               className:
-                "max-w-2xl text-base leading-relaxed text-stone-600 sm:text-lg",
+                "max-w-xl text-base leading-relaxed text-slate-300",
             },
-            "Data Center Infrastructure Engineer at Huawei and Telecommunication Engineering graduate (UET Taxila). I design and commission resilient SAN/NAS, 3DC disaster recovery, and enterprise backup platforms without disrupting live production."
+            "Data Center Infrastructure Engineer at Huawei and Telecommunication Engineering graduate (UET Taxila). I design and commission resilient SAN/NAS, 3DC disaster recovery, and enterprise backup platforms that stay live."
           ),
           e(
             "div",
-            { className: "flex flex-wrap gap-3 print:hidden" },
+            { className: "flex flex-wrap gap-3 pt-1 print:hidden" },
             e(
               "a",
               {
                 href: "#projects",
                 className:
-                  "inline-flex items-center gap-2 rounded-full bg-emerald-400 px-5 py-2.5 text-sm font-semibold text-slate-950 transition hover:-translate-y-0.5 hover:bg-emerald-800",
+                  "inline-flex items-center gap-2 rounded-full bg-cyan-400 px-6 py-2.5 text-sm font-semibold text-slate-950 shadow-[0_0_25px_rgba(34,211,238,0.4)] transition hover:-translate-y-0.5 hover:bg-cyan-300",
               },
               "View work ",
               e(ArrowUpRight, { className: "h-4 w-4" })
@@ -360,49 +414,70 @@ export default function App() {
                 type: "button",
                 onClick: () => window.print(),
                 className:
-                  "rounded-full border border-stone-300 px-5 py-2.5 text-sm font-medium text-stone-800 transition hover:-translate-y-0.5 hover:border-emerald-400",
+                  "rounded-full border border-slate-700 bg-slate-900/60 px-6 py-2.5 text-sm font-medium text-slate-200 transition hover:-translate-y-0.5 hover:border-cyan-400",
               },
-              "Print / Save CV"
-            )
-          ),
-          e(
-            "div",
-            { className: "flex flex-wrap gap-2 pt-2 text-xs text-stone-600" },
-            [
-              "7K LinkedIn Followers",
-              "Zero-Downtime Upgrades",
-              "3DC Storage & DR",
-            ].map((badge) =>
-              e(
-                "span",
-                {
-                  key: badge,
-                  className:
-                    "rounded-full border border-stone-200 bg-white px-3 py-1",
-                },
-                badge
-              )
+              "Resume"
             )
           )
         ),
         e(
-          motion.div,
-          {
-            animate: { y: [0, -12, 0] },
-            transition: { duration: 2.6, repeat: Infinity, ease: "easeInOut" },
-            className:
-              "mx-auto w-64 overflow-hidden rounded-3xl border border-stone-200 bg-white p-2 shadow-lg sm:w-72",
-          },
-          e("img", {
-            src: profilePic,
-            alt: "Chaudhary Muhammad Uzair",
-            className: "aspect-[4/5] w-full rounded-2xl object-cover",
-          })
+          "div",
+          { className: "relative mx-auto flex items-center justify-center" },
+          e(
+            motion.div,
+            {
+              animate: { y: [0, -10, 0] },
+              transition: { duration: 2.8, repeat: Infinity, ease: "easeInOut" },
+              className:
+                "relative h-64 w-64 rounded-full border-2 border-cyan-400/80 p-2 shadow-[0_0_50px_rgba(34,211,238,0.35)] sm:h-72 sm:w-72",
+            },
+            e("img", {
+              src: profilePic,
+              alt: "Chaudhary Muhammad Uzair",
+              className: "h-full w-full rounded-full object-cover",
+            })
+          ),
+          e(
+            "div",
+            {
+              className:
+                "absolute -top-2 -left-4 rounded-xl border border-slate-800 bg-[#0B1015]/90 px-3.5 py-2 backdrop-blur",
+            },
+            e("p", { className: "text-sm font-bold text-white" }, "3+"),
+            e(
+              "p",
+              { className: "text-[10px] tracking-wider text-slate-400 uppercase" },
+              "SHIPPED"
+            )
+          ),
+          e(
+            "div",
+            {
+              className:
+                "absolute -bottom-3 -left-2 rounded-xl border border-slate-800 bg-[#0B1015]/90 px-3.5 py-2 backdrop-blur",
+            },
+            e("p", { className: "text-sm font-bold text-white" }, "3DC × Cloud"),
+            e(
+              "p",
+              { className: "text-[10px] tracking-wider text-slate-400 uppercase" },
+              "INFRA"
+            )
+          ),
+          e(
+            "div",
+            {
+              className:
+                "absolute right-0 bottom-6 rounded-xl border border-slate-800 bg-[#0B1015]/90 px-3.5 py-2 backdrop-blur",
+            },
+            e("p", { className: "text-sm font-bold text-white" }, "Zero"),
+            e(
+              "p",
+              { className: "text-[10px] tracking-wider text-slate-400 uppercase" },
+              "DOWNTIME"
+            )
+          )
         )
       ),
-
-e(
-"div",
 {
 id: "about",
 className: "scroll-mt-24 space-y-8 border-t border-stone-200 pt-16",
