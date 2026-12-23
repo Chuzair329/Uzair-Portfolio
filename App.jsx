@@ -218,9 +218,9 @@ const contactCards = [
   },
   {
     icon: Globe,
-    label: "Globe",
+    label: "LinkedIn",
     value: "7K followers · 500+ connections",
-    href: "www.linkedin.com/in/chaudhary-muhammad-uzair-a918a9280",
+    href: "https://www.linkedin.com/in/chaudhary-muhammad-uzair-a918a9280/",
     external: true,
   },
     {
