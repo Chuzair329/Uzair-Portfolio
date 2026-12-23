@@ -1,3 +1,4 @@
+import profilePic from "./profile.jpg.jpeg";
 import React, { useState } from "react";
 import { motion } from "framer-motion";
 import {
@@ -304,77 +305,101 @@ export default function App() {
       "main",
       { className: "mx-auto max-w-6xl space-y-24 px-6 py-16" },
       e(
-        "div",
-        { className: "space-y-6 pt-4" },
+        motion.div,
+        {
+          initial: { opacity: 0, y: 20 },
+          animate: { opacity: 1, y: 0 },
+          transition: { duration: 0.6 },
+          className: "grid items-center gap-10 pt-4 md:grid-cols-[1.35fr_0.65fr]",
+        },
         e(
-          "p",
-          {
-            className:
-              "text-sm font-medium uppercase tracking-widest text-emerald-400",
-          },
-          "Design it. Deploy it. Keep it live."
+          "div",
+          { className: "space-y-6" },
+          e(
+            "p",
+            {
+              className:
+                "text-sm font-medium uppercase tracking-widest text-emerald-400",
+            },
+            "Design it. Deploy it. Keep it live."
+          ),
+          e(
+            "h1",
+            {
+              className:
+                "text-4xl font-bold tracking-tight text-white sm:text-6xl",
+            },
+            "Chaudhary Muhammad ",
+            e("span", { className: "text-emerald-400" }, "Uzair")
+          ),
+          e(
+            "p",
+            {
+              className:
+                "max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg",
+            },
+            "Data Center Infrastructure Engineer at Huawei and Telecommunication Engineering graduate (UET Taxila). I design and commission resilient SAN/NAS, 3DC disaster recovery, and enterprise backup platforms without disrupting live production."
+          ),
+          e(
+            "div",
+            { className: "flex flex-wrap gap-3 print:hidden" },
+            e(
+              "a",
+              {
+                href: "#projects",
+                className:
+                  "inline-flex items-center gap-2 rounded-full bg-emerald-400 px-5 py-2.5 text-sm font-semibold text-slate-950 transition hover:-translate-y-0.5 hover:bg-emerald-300",
+              },
+              "View work ",
+              e(ArrowUpRight, { className: "h-4 w-4" })
+            ),
+            e(
+              "button",
+              {
+                type: "button",
+                onClick: () => window.print(),
+                className:
+                  "rounded-full border border-slate-700 px-5 py-2.5 text-sm font-medium text-slate-200 transition hover:-translate-y-0.5 hover:border-emerald-400",
+              },
+              "Print / Save CV"
+            )
+          ),
+          e(
+            "div",
+            { className: "flex flex-wrap gap-2 pt-2 text-xs text-slate-300" },
+            [
+              "7K LinkedIn Followers",
+              "Zero-Downtime Upgrades",
+              "3DC Storage & DR",
+            ].map((badge) =>
+              e(
+                "span",
+                {
+                  key: badge,
+                  className:
+                    "rounded-full border border-slate-800 bg-slate-900 px-3 py-1",
+                },
+                badge
+              )
+            )
+          )
         ),
         e(
-          "h1",
+          motion.div,
           {
+            animate: { y: [0, -8, 0] },
+            transition: { duration: 5, repeat: Infinity, ease: "easeInOut" },
             className:
-              "text-4xl font-bold tracking-tight text-white sm:text-6xl",
-},
-"Chaudhary Muhammad ",
-e("span", { className: "text-emerald-400" }, "Uzair")
-),
-e(
-"p",
-{
-className:
-"max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg",
-},
-"Data Center Infrastructure Engineer at Huawei and Telecommunication Engineering graduate (UET Taxila). I design and commission resilient SAN/NAS, 3DC disaster recovery, and enterprise backup platforms without disrupting live production."
-),
-e(
-"div",
-{ className: "flex flex-wrap gap-3 print:hidden" },
-e(
-"a",
-{
-href: "#projects",
-className:
-"inline-flex items-center gap-2 rounded-full bg-emerald-400 px-5 py-2.5 text-sm font-semibold text-slate-950 hover:bg-emerald-300",
-},
-"View work ",
-e(ArrowUpRight, { className: "h-4 w-4" })
-),
-e(
-"button",
-{
-type: "button",
-onClick: () => window.print(),
-className:
-"rounded-full border border-slate-700 px-5 py-2.5 text-sm font-medium text-slate-200 hover:border-emerald-400",
-},
-"Print / Save CV"
-)
-),
-e(
-"div",
-{ className: "flex flex-wrap gap-2 pt-2 text-xs text-slate-300" },
-[
-"7K Globe Followers",
-"Zero-Downtime Upgrades",
-"3DC Storage & DR",
-].map((badge) =>
-e(
-"span",
-{
-key: badge,
-className:
-"rounded-full border border-slate-800 bg-slate-900 px-3 py-1",
-},
-badge
-)
-)
-)
-),
+              "mx-auto w-64 overflow-hidden rounded-3xl border border-slate-800 bg-slate-900 p-2 shadow-lg sm:w-72",
+          },
+          e("img", {
+            src: profilePic,
+            alt: "Chaudhary Muhammad Uzair",
+            className: "aspect-[4/5] w-full rounded-2xl object-cover",
+          })
+        )
+      ),
+
 e(
 "div",
 {
