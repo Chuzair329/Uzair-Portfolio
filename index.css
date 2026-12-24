@@ -70,37 +70,3 @@ html {
   border-color: #059669;
   box-shadow: 0 10px 30px -10px rgba(5, 150, 105, 0.18);
 }
-  width: 2px;
-  height: 1.1em;
-  background-color: #22d3ee;
-  margin-left: 3px;
-  vertical-align: middle;
-  animation: blinkCaret 0.85s infinite;
-}
-
-@keyframes marquee {
-  0% { transform: translateX(0%); }
-  100% { transform: translateX(-50%); }
-}
-
-.animate-marquee {
-  display: flex;
-  width: max-content;
-  animation: marquee 28s linear infinite;
-}
-
-.animate-marquee:hover {
-  animation-play-state: paused;
-}
-
-.portfolio-card {
-  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
-              border-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
-              box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.portfolio-card:hover {
-  transform: translateY(-4px);
-  border-color: #22d3ee;
-  box-shadow: 0 10px 30px -10px rgba(34, 211, 238, 0.25);
-}
