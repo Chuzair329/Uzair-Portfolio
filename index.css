@@ -1,9 +1,11 @@
 @import "tailwindcss";
 
-html {
-  scroll-behavior: smooth;
-  background-color: #ffffff;
-  color: #0f172a;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #ffffff;
+    color: #0f172a;
+  }
 }
 
 @keyframes auroraShift {
@@ -64,11 +66,13 @@ html {
               border-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
               box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
+
 .portfolio-card:hover {
   transform: translateY(-4px);
   border-color: #059669;
   box-shadow: 0 10px 30px -10px rgba(5, 150, 105, 0.18);
 }
+
 /* Subtle animated server-rack background on white */
 .rack-grid-bg {
   background-image:
@@ -76,12 +80,15 @@ html {
     linear-gradient(to bottom, rgba(15, 23, 42, 0.035) 1px, transparent 1px);
   background-size: 96px 28px;
 }
+
 .rack-scan {
   animation: rack-scan-move 12s linear infinite;
 }
+
 .rack-led {
   animation: rack-led-blink 2.4s ease-in-out infinite;
 }
+
 @keyframes rack-scan-move {
   0% { transform: translateY(-20%); opacity: 0; }
   15% { opacity: 0.6; }
@@ -95,8 +102,17 @@ html {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .aurora-blob,
+  .aurora-blob-delayed,
+  .animate-marquee,
   .rack-scan,
   .rack-led {
     animation: none;
+  }
+  .portfolio-card {
+    transition: none;
   }
 }
