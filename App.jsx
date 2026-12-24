@@ -314,9 +314,15 @@ export default function App() {
             "div",
             { className: "inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3.5 py-1 text-xs font-medium text-emerald-700" },
             e("span", { className: "h-2 w-2 rounded-full bg-emerald-600" }),
-            "Design it, Deploy it!"
+            "Plan it, Design It, and Deploy It."
           ),
-          e("h1", { className: "text-5xl font-bold leading-[1.05] tracking-tight text-slate-900 sm:text-7xl" }, "Chaudhary", e("br"), e("span", { className: "text-emerald-600" }, "Uzair")),
+          e(
+            "h1",
+            { className: "text-4xl font-bold leading-[1.08] tracking-tight text-slate-900 sm:text-6xl" },
+            "Chaudhary Muhammad",
+            e("br"),
+            e("span", { className: "text-emerald-600" }, "Uzair")
+          ),
           e("p", { className: "font-mono text-sm text-emerald-700 sm:text-base" }, "> ", typedPhrases[phraseIdx].slice(0, charIdx), e("span", { className: "typing-caret" })),
           e(
             "p",
