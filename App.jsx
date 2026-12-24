@@ -169,6 +169,49 @@ const contactCards = [
   { icon: ArrowUpRight, label: "GitHub", value: "github.com/Chuzair329", href: GITHUB, external: true },
 ];
 
+function RackBackground() {
+  const columns = [0, 1, 2, 3, 4, 5];
+  const leds = [12, 26, 42, 58, 72, 86];
+
+  return e(
+    "div",
+    {
+      "aria-hidden": "true",
+      className:
+        "rack-grid-bg pointer-events-none fixed inset-0 z-0 overflow-hidden bg-white",
+    },
+    e(
+      "div",
+      { className: "mx-auto grid h-full max-w-7xl grid-cols-6 gap-6 px-6 opacity-45" },
+      columns.map((col) =>
+        e(
+          "div",
+          {
+            key: col,
+            className:
+              "relative h-full border-x border-slate-200/70 bg-gradient-to-b from-slate-50/40 via-transparent to-emerald-50/30",
+          },
+          leds.map((top, i) =>
+            e("span", {
+              key: i,
+              style: {
+                top: `${(top + col * 7) % 92}%`,
+                animationDelay: `${(col * 0.4 + i * 0.35).toFixed(2)}s`,
+              },
+              className:
+                "rack-led absolute right-2 h-1.5 w-1.5 rounded-full bg-emerald-500/70 shadow-[0_0_6px_rgba(16,185,129,0.6)]",
+            })
+          )
+        )
+      )
+    ),
+    e("div", {
+      className:
+        "rack-scan pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-transparent via-emerald-400/10 to-transparent",
+    })
+  );
+}
+
 export default function App() {
   const [openChapter, setOpenChapter] = useState("2019");
   const [showArchive, setShowArchive] = useState(false);
@@ -208,6 +251,7 @@ export default function App() {
   return e(
     "div",
     { className: "relative min-h-screen overflow-x-hidden bg-white text-slate-900 selection:bg-emerald-600 selection:text-white" },
+    e(RackBackground),
     e("div", {
       style: { transform: `translate3d(${cursor.x - 10}px, ${cursor.y - 10}px, 0)` },
       className:
@@ -588,4 +632,19 @@ export default function App() {
               e("p", { className: "mt-1 truncate text-xs text-slate-500" }, c.value)
             )
           )
-        
+        ),
+        e(
+          "footer",
+          { className: "flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-8 text-xs text-slate-500" },
+          e("p", null, "© 2026 Chaudhary Muhammad Uzair"),
+          e(
+            "div",
+            { className: "flex gap-4" },
+            e("a", { href: "#contact", className: "hover:text-slate-800" }, "Impressum"),
+            e("a", { href: "#contact", className: "hover:text-slate-800" }, "Datenschutzerklärung")
+          )
+        )
+      )
+    )
+  );
+}
