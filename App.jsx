@@ -337,6 +337,18 @@ export default function App() {
               e(ArrowUpRight, { className: "h-4 w-4" })
             ),
             e(
+              "a",
+              {
+                href: LINKEDIN,
+                target: "_blank",
+                rel: "noopener noreferrer",
+                className:
+                  "inline-flex items-center gap-1.5 rounded-full border border-slate-300 bg-white px-5 py-2.5 text-sm font-medium text-slate-800 transition hover:-translate-y-0.5 hover:border-emerald-600",
+              },
+              "LinkedIn ",
+              e(ArrowUpRight, { className: "h-3.5 w-3.5 text-emerald-600" })
+            ),
+            e(
               "button",
               {
                 type: "button",
@@ -499,7 +511,7 @@ export default function App() {
                 ),
                 e(
                   "a",
-                  { href: p.href, target: "_blank", rel: "noreferrer", className: "inline-flex items-center gap-1 text-xs font-semibold text-emerald-600 hover:underline" },
+                  { href: p.href, target: "_blank", rel: "noopener noreferrer", className: "inline-flex items-center gap-1 text-xs font-semibold text-emerald-600 hover:underline" },
                   "View on LinkedIn ",
                   e(ArrowUpRight, { className: "h-3.5 w-3.5" })
                 )
@@ -624,7 +636,7 @@ export default function App() {
                 key: c.label,
                 href: c.href,
                 target: c.external ? "_blank" : undefined,
-                rel: c.external ? "noreferrer" : undefined,
+                rel: c.external ? "noopener noreferrer" : undefined,
                 className: "portfolio-card rounded-2xl border border-slate-200 bg-white p-5",
               },
               e(c.icon, { className: "h-5 w-5 text-emerald-600" }),
